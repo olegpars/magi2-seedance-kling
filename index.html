@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>MAGI-2, Seedance, Kling 4.0: три сцены</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Три сцены, три видеомодели, по одной попытке: MAGI-2, Seedance 2.0/2.5 и Kling 4.0 рядом.">
+<style>
+:root{--bg:#121413;--pl:#1c201e;--ln:#333a36;--tx:#eceae4;--mu:#a3a89f;--ac:#f0b65a;--warn:#f2c46b;--r:8px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+header,section{max-width:1280px;margin:0 auto;padding:24px 16px}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.08;margin:0 0 10px}
+header p{margin:0;color:var(--mu);max-width:62ch}
+section{border-top:1px solid var(--ln)}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px}
+h2{font-size:clamp(18px,2.4vw,24px);margin:0;flex:1 1 260px;line-height:1.2}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.ctl button{background:var(--pl);color:var(--tx);border:1px solid var(--ln);border-radius:var(--r);padding:9px 14px;font:inherit;font-size:15px;cursor:pointer;min-height:40px}
+.ctl button:hover,.ctl button:focus-visible{border-color:var(--ac);outline:none}
+.ctl button.main{background:var(--ac);color:#1a1405;border-color:var(--ac);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:var(--pl);border:1px solid var(--ln);border-radius:var(--r);padding:10px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.card video{width:100%;aspect-ratio:9/16;background:#000;border-radius:4px;display:block}
+.empty{width:100%;aspect-ratio:9/16;border:1px dashed var(--ln);border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mu);padding:16px}
+.model{font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.model .snd{font-weight:400;font-size:13px;color:var(--mu);background:none;border:1px solid var(--ln);border-radius:6px;padding:3px 8px;cursor:pointer;font-family:inherit}
+.model .snd.on{color:var(--ac);border-color:var(--ac)}
+.meta{color:var(--mu);font-size:13px}
+.note{color:var(--warn);font-size:13px}
+.hint{color:var(--mu);font-size:13px;margin:10px 0 0}
+footer{max-width:1280px;margin:0 auto;padding:24px 16px 48px;color:var(--mu);font-size:14px;border-top:1px solid var(--ln)}
+a{color:var(--ac)}
+@media (max-width:760px){
+  .grid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:76%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+  .card{scroll-snap-align:start}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>MAGI-2, Seedance, Kling 4.0: три сцены рядом</h1>
+  <p>Одни сюжеты, промты адаптированы под каждую модель. По одной попытке, без перегенераций и монтажа, вертикаль 9:16, звук от модели. Кнопка «Запустить ряд» включает три ролика сцены одновременно, звук у одного - переключайте кнопкой «звук».</p>
+</header>
+
+<main id="rows"></main>
+
+<footer>
+  Олег Парс, канал <a href="https://t.me/olegparsart">Oleg Pars | Kinetic Fields</a>. Здесь лёгкие копии для просмотра (720p); оригиналы - файлами в посте.
+</footer>
+
+<script>
+const SCENES = [
+  { title:"1. «Деревня дураков»: аниме-драка за огурец, 15 с", items:[
+    { model:"MAGI-2", file:"videos/t1-derevnya-anime-magi2-1080p.mp4", meta:"оригинал 1080p · 15 с · 37,5 кр Higgsfield" },
+    { model:"Seedance 2.0", file:"videos/t1-derevnya-anime-seedance20-720p.mp4", meta:"720p · 15 с · Dreamina, 13.11.2026",
+      note:"Старый ролик из прошлого поста про «Деревню дураков», не перегенерировал. Промт другой." },
+    { model:"Kling 4.0", file:"videos/t1-derevnya-anime-kling4-1080p.mp4", meta:"оригинал 1080p · 15 с · 225 кр Kling" }
+  ]},
+  { title:"2. Рыцарь и дракон с кофе, 30 с одним планом", items:[
+    { model:"MAGI-2", file:"videos/t3-long-30s-magi2-1080p.mp4", meta:"оригинал 1080p · 30 с · 75 кр Higgsfield" },
+    { model:"Seedance 2.5", file:"videos/t3-long-30s-seedance25-720p.mp4", meta:"720p · 30 с · 3 330 кр Dreamina" },
+    { model:"Kling 4.0", file:"videos/t3-long-30s-kling4-1080p.mp4", meta:"оригинал 1080p · 30 с · 450 кр Kling" }
+  ]},
+  { title:"3. Рыцарь против робота-пылесоса, 15 с", items:[
+    { model:"MAGI-2", file:"videos/t2-action-fight-magi2-1080p.mp4", meta:"оригинал 1080p · 15 с · 37,5 кр Higgsfield" },
+    { model:"Seedance 2.5", file:"videos/t2-action-fight-seedance25-720p.mp4", meta:"720p · 15 с · 1 665 кр Dreamina" },
+    { model:"Kling 4.0", file:"videos/t2-action-fight-kling4-1080p.mp4", meta:"оригинал 1080p · 15 с · 225 кр Kling" }
+  ]}
+];
+
+const rows = document.getElementById("rows");
+const all = [];
+for (const s of SCENES) {
+  const sec = document.createElement("section");
+  sec.innerHTML = `<div class="head"><h2></h2>
+    <div class="ctl"><button class="main" data-a="play">▶ Запустить ряд</button>
+    <button data-a="pause">Пауза</button><button data-a="reset">В начало</button></div></div>
+    <div class="grid"></div>`;
+  sec.querySelector("h2").textContent = s.title;
+  const grid = sec.querySelector(".grid");
+  const vids = [];
+  s.items.forEach((it, i) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `<div class="model"><span></span><button class="snd" type="button">звук</button></div>
+      <video controls playsinline preload="metadata" src="${it.file}#t=0.1"></video>
+      <div class="meta"></div>${it.note ? '<div class="note"></div>' : ""}`;
+    card.querySelector(".model span").textContent = it.model;
+    card.querySelector(".meta").textContent = it.meta;
+    if (it.note) card.querySelector(".note").textContent = it.note;
+    const v = card.querySelector("video");
+    const snd = card.querySelector(".snd");
+    v.muted = i !== 0;
+    const paint = () => vids.forEach(x => x.snd.classList.toggle("on", !x.v.muted));
+    snd.addEventListener("click", () => { vids.forEach(x => { x.v.muted = x.v !== v; }); paint(); });
+    v.addEventListener("volumechange", () => {
+      if (!v.muted) vids.forEach(x => { if (x.v !== v) x.v.muted = true; });
+      paint();
+    });
+    v.addEventListener("error", () => {
+      const e = document.createElement("div");
+      e.className = "empty";
+      e.textContent = "Ролик ещё не выложен";
+      v.replaceWith(e);
+    });
+    vids.push({ v, snd });
+    all.push(v);
+    grid.appendChild(card);
+  });
+  vids.forEach(x => x.snd.classList.toggle("on", !x.v.muted));
+  sec.querySelector(".ctl").addEventListener("click", ev => {
+    const a = ev.target.closest("button")?.dataset.a; if (!a) return;
+    const vs = vids.map(x => x.v).filter(v => v.isConnected);
+    if (a === "play") {
+      all.forEach(v => { if (!vs.includes(v)) v.pause(); });
+      vs.forEach(v => { v.currentTime = 0; });
+      vs.forEach(v => v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }));
+    }
+    if (a === "pause") vs.forEach(v => v.pause());
+    if (a === "reset") vs.forEach(v => { v.pause(); v.currentTime = 0; });
+  });
+  rows.appendChild(sec);
+}
+</script>
+</body>
+</html>
